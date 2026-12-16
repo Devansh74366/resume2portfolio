@@ -1,0 +1,37 @@
+{
+  "name": "resume2portfolio",
+  "version": "1.0.0",
+  "description": "Turn an uploaded PDF resume into a responsive, self-contained static portfolio website with zero manual data entry.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/*.test.js",
+    "generate-samples": "node scripts/generateSamples.js"
+  },
+  "keywords": [
+    "resume",
+    "portfolio",
+    "pdf",
+    "gemini",
+    "express",
+    "ejs"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "multer": "^2.5.0",
+    "pdfjs-dist": "^3.11.174"
+  },
+  "devDependencies": {
+    "pdfkit": "^0.15.0"
+  }
+}
