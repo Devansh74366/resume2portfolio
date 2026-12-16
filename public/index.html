@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Resume2Portfolio converts your PDF resume into a responsive, self-contained static portfolio website in seconds." />
+  <title>Resume2Portfolio — PDF Resume to Static Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="logo">
+        <span class="logo-badge" aria-hidden="true">R2P</span>
+        <span class="logo-text">Resume2Portfolio</span>
+      </a>
+      <span class="pill-badge">Zero Manual Entry</span>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Upload View -->
+    <section id="upload-view" class="upload-section">
+      <div class="hero-copy">
+        <p class="eyebrow">Static Portfolio Generator</p>
+        <h1>Turn your PDF resume into a clean portfolio site.</h1>
+        <p class="subtitle">
+          Upload a text-based PDF resume. We extract your experience, projects, skills, and education into a responsive, offline-ready HTML portfolio.
+        </p>
+      </div>
+
+      <div class="upload-card">
+        <form id="upload-form" novalidate>
+          <div
+            id="dropzone"
+            class="dropzone"
+            tabindex="0"
+            role="button"
+            aria-label="Drop a PDF resume here or press Enter to browse files"
+          >
+            <input
+              id="file-input"
+              name="resume"
+              type="file"
+              accept=".pdf,application/pdf"
+              hidden
+            />
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <path d="M12 18v-6"></path>
+                <path d="m9 15 3-3 3 3"></path>
+              </svg>
+            </div>
+            <p class="dropzone-title">Drag &amp; drop your PDF resume here</p>
+            <p class="dropzone-hint">or <span class="browse-link">browse from your device</span> &middot; PDF only, max 5 MB</p>
+          </div>
+
+          <!-- Selected File Summary -->
+          <div id="file-preview" class="file-preview hidden" aria-live="polite">
+            <div class="file-info">
+              <div class="file-badge" aria-hidden="true">PDF</div>
+              <div class="file-meta">
+                <div id="file-name" class="file-name"></div>
+                <div id="file-size" class="file-size"></div>
+              </div>
+            </div>
+            <button id="clear-file-btn" type="button" class="btn-ghost" aria-label="Remove selected file">
+              Remove
+            </button>
+          </div>
+
+          <!-- Error Banner -->
+          <div id="error-banner" class="alert-error hidden" role="alert" aria-live="assertive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span id="error-message"></span>
+          </div>
+
+          <!-- Loading / Progress State -->
+          <div id="loading-panel" class="loading-panel hidden" aria-live="polite">
+            <div class="loading-header">
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="loading-status">Uploading PDF...</span>
+              <span id="loading-percent" class="loading-percent">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="submit-btn" type="submit" class="btn-primary">
+              Generate Portfolio
+            </button>
+          </div>
+        </form>
+
+        <div class="feature-strip">
+          <div class="feature-item">
+            <strong>Smart Extraction</strong>
+            <span>Gemini AI + automatic regex fallback</span>
+          </div>
+          <div class="feature-item">
+            <strong>Single HTML File</strong>
+            <span>Inline CSS/JS works offline anywhere</span>
+          </div>
+          <div class="feature-item">
+            <strong>Privacy-First</strong>
+            <span>Temporary PDFs deleted after parsing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preview View -->
+    <section id="preview-view" class="preview-section hidden" aria-live="polite">
+      <div class="preview-toolbar">
+        <div class="preview-summary">
+          <span class="success-dot" aria-hidden="true"></span>
+          <div>
+            <h2 id="preview-heading">Portfolio Ready</h2>
+            <p id="parser-note" class="parser-note"></p>
+          </div>
+        </div>
+
+        <div class="preview-actions">
+          <div class="viewport-toggle" role="group" aria-label="Preview viewport size">
+            <button type="button" id="view-desktop-btn" class="viewport-btn active" data-mode="desktop">Desktop</button>
+            <button type="button" id="view-mobile-btn" class="viewport-btn" data-mode="mobile">Mobile</button>
+          </div>
+          <a id="download-btn" href="#" download="portfolio.html" class="btn-primary">
+            Download HTML
+          </a>
+          <a id="open-tab-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            Open Full Page
+          </a>
+          <button id="reset-btn" type="button" class="btn-secondary">
+            Upload another resume
+          </button>
+        </div>
+      </div>
+
+      <div id="iframe-shell" class="iframe-shell">
+        <iframe
+          id="portfolio-frame"
+          title="Generated Portfolio Preview"
+          src="about:blank"
+        ></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Resume2Portfolio &mdash; Static portfolio generation from PDF resumes.</p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
